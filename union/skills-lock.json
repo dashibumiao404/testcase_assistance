@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "skills": {
+    "repomix": {
+      "source": "yamadashy/repomix",
+      "commit": "f0bcc08ab07d2dff2415fa40fb26d07eaf55b4ff",
+      "sourceType": "github",
+      "skillPath": ".agents/clawhub/SKILL.md",
+      "computedHash": "2a0268627b876242616f6f5c793a1bbf60de049b4d85769b2f67f3b641bd6802",
+      "installMode": "copy"
+    }
+  }
+}

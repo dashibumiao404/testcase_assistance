@@ -1,0 +1,65 @@
+%% HVR Ticket Server 静态数据库业务域图
+%% 实线 = schema.sql 显式 FOREIGN KEY，虚线 = 代码/字段推断关系
+flowchart LR
+  subgraph ticket[工单]
+    T[tickets]
+    S[sessions]
+    TEI[ticket_execution_intervals]
+    TTA[ticket_takeover_attributions]
+  end
+
+  subgraph event[事件]
+    EC[event_categories]
+    E[events]
+    ET[event_templates]
+    A[accidents]
+    DR[dotting_records]
+  end
+
+  subgraph dispatch[调度]
+    TDR[ticket_dispatch_records]
+    DCS[dispatch_config_snapshot]
+  end
+
+  subgraph driver[司机出勤]
+    D[drivers]
+    DP[duty_plans]
+    AR[attendance_records]
+    UV[user_vehicle_one_to_one]
+  end
+
+  subgraph projection[投影]
+    VP[vehicle_projection]
+    SP[station_projection]
+    CP[company_projection]
+  end
+
+  subgraph stats[统计]
+    DAS[driver_attendance_daily_stats]
+    DPR[driver_daily_performance_records]
+  end
+
+  EC -->|parent_id FK| EC
+  EC -->|category FK| A
+  A -->|accident_id FK| T
+  T -->|ticket_id FK| E
+  T -->|ticket_id FK| S
+  T -->|ticket_id FK| TEI
+  S -->|session_id FK| TTA
+  T -->|ticket_id FK| TTA
+  T -->|ticket_no FK| TDR
+  DCS -->|config_snapshot_id FK| TDR
+  DP -->|duty_plan_id FK| AR
+  D -->|driver_id FK| DP
+  D -->|driver_id FK| AR
+  D -->|driver_id FK| DPR
+  T -.->|vehicle_id JOIN| VP
+  T -.->|station_id JOIN| SP
+  T -.->|company_id JOIN| CP
+  T -.->|level2_category_id JOIN| EC
+  T -.->|event_template_id| ET
+  T -.->|driver_id 按 user_id| D
+  UV -.->|user_id 按 user_id| D
+  T -.->|driver/date 读模型| DAS
+  DPR -.->|driver/date 读模型| DAS
+

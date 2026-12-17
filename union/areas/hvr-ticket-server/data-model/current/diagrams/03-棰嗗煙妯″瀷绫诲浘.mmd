@@ -1,0 +1,43 @@
+%% 用途：展示工单聚合、执行参与者和 TicketCard 展示投影之间的关系。
+%% 证据范围：dao/model/ticket.go:144-199；repo/ticket_execution.go:40-162；ticket_snapshot.go:19-115。
+%% commit：master / 8f52ea66
+classDiagram
+    class Ticket {
+        +ticketNo
+        +ticketStatus
+        +processingMode
+        +driverID
+        +startExecuteAt
+    }
+    class Vehicle {
+        +vehicleID
+        +licensePlate
+    }
+    class Station {
+        +stationID
+    }
+    class Event {
+        +eventName
+        +source
+    }
+    class Driver {
+        +driverID
+        +online
+    }
+    class Participant {
+        +active
+        +suspected
+    }
+    class TicketCard {
+        +serviceMode
+        +vehicleID
+        +emittedAt
+    }
+    Ticket "1" --> "1" Vehicle : vehicle snapshot
+    Ticket "0..1" --> "1" Driver : assigned
+    Ticket "0..1" --> "1" Station : station
+    Ticket "0..1" --> "1" Event : first event
+    Driver "1" --> "0..*" Participant : tracker
+    Ticket "1" --> "1" TicketCard : projected
+    Vehicle "1" --> "0..*" TicketCard : display
+    Station "0..1" --> "0..*" TicketCard : display

@@ -1,0 +1,14 @@
+%% 用途：展示工单数据模型从输入到持久化、调度和司机输出的主链路。
+%% 证据范围：revision 8f52ea66 主文档第 2-8 节及其证据索引。
+%% commit：master / 8f52ea66
+flowchart LR
+    A[人工请求] --> B[校验与标准化]
+    K[Kafka EventMessage] --> B
+    B --> C[model.Ticket]
+    C --> D[(PostgreSQL tickets)]
+    D --> E[状态与执行事务]
+    E --> F[Redis Dispatcher]
+    D --> G[车辆/站点/事件投影]
+    G --> H[TicketCard]
+    H --> I[Socket.IO snapshot]
+    I --> J[司机客户端]

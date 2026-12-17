@@ -1,0 +1,4 @@
+interface:
+  display_name: "Case Platform Sync"
+  short_description: "Plan and execute test case platform synchronization."
+  default_prompt: "Prepare or execute a platform sync plan for these test cases."

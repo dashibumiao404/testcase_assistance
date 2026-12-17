@@ -1,0 +1,60 @@
+digraph G {
+    graph [rankdir=TB, bgcolor="white", fontname="Arial", nodesep=0.6, ranksep=0.7];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=12, margin="0.2,0.1"];
+    edge [fontname="Arial", fontsize=10, color="#4A5568", arrowsize=0.8];
+
+    // Nodes definition
+    start [label="滴滴下发任务 / 变更目的地", shape=ellipse, fillcolor="#E9D8FD", color="#805AD5", penwidth=1.5];
+    car_1 [label="车端搜路 (第 1 次)", fillcolor="#EDF2F7", color="#CBD5E0"];
+    
+    check_car_1 [label="车端第 1 次\n是否成功？", shape=diamond, fillcolor="#FEFCBF", color="#D69E2E"];
+    adopt_car_1 [label="采用车端高精路径\n(车端自驾执行)", fillcolor="#C6F6D5", color="#38A169"];
+    
+    check_3m [label="起终点距离\n是否 < 3米？", shape=diamond, fillcolor="#FEFCBF", color="#D69E2E"];
+    in_place_done [label="任务直接完成\n(原地到达 / 停好)", fillcolor="#C6F6D5", color="#38A169"];
+    
+    cloud_search [label="云端调用三方地图搜路\n(腾讯地图)", fillcolor="#EDF2F7", color="#CBD5E0"];
+    check_cloud [label="云端三方地图\n是否成功？", shape=diamond, fillcolor="#FEFCBF", color="#D69E2E"];
+    
+    task_fail_cloud [label="任务失败\n(不重试，退回滴滴)", shape=ellipse, fillcolor="#FED7D7", color="#E53E3E", penwidth=1.5];
+    
+    retry_car [label="发起车端搜路重试 (2次)\n(前面已搜1次，总计不超过3次)", fillcolor="#EDF2F7", color="#CBD5E0"];
+    check_retry [label="车端重试搜路\n是否成功？", shape=diamond, fillcolor="#FEFCBF", color="#D69E2E"];
+    
+    adopt_car_retry [label="采用车端路径\n(车端自驾执行)", fillcolor="#C6F6D5", color="#38A169"];
+    
+    check_1000m [label="距离是否\n≤ 1000米？", shape=diamond, fillcolor="#FEFCBF", color="#D69E2E"];
+    adopt_cloud [label="采用腾讯地图路径\n(转远遥接管)", fillcolor="#C6F6D5", color="#38A169"];
+    task_fail_dist [label="任务失败\n(超远遥1000m且车端3次均失败)", shape=ellipse, fillcolor="#FED7D7", color="#E53E3E", penwidth=1.5];
+    
+    task_success [label="任务成功\n(上报滴滴，开始/继续履约)", shape=ellipse, fillcolor="#C6F6D5", color="#38A169", penwidth=2.0];
+
+    // Edges
+    start -> car_1;
+    car_1 -> check_car_1;
+    
+    check_car_1 -> adopt_car_1 [label="是 (成功)", color="#38A169", fontcolor="#276749", penwidth=1.5];
+    check_car_1 -> check_3m [label="否 (失败)", color="#E53E3E", fontcolor="#9B2C2C"];
+    
+    adopt_car_1 -> task_success;
+    
+    check_3m -> in_place_done [label="是 (< 3米)", color="#38A169", fontcolor="#276749", penwidth=1.5];
+    check_3m -> cloud_search [label="否 (≥ 3米)"];
+    
+    in_place_done -> task_success;
+    
+    cloud_search -> check_cloud;
+    check_cloud -> task_fail_cloud [label="否 (搜路失败)", color="#E53E3E", fontcolor="#9B2C2C", penwidth=1.5];
+    check_cloud -> retry_car [label="是 (搜路成功)", color="#38A169", fontcolor="#276749", penwidth=1.5];
+    
+    retry_car -> check_retry;
+    check_retry -> adopt_car_retry [label="成功", color="#38A169", fontcolor="#276749", penwidth=1.5];
+    check_retry -> check_1000m [label="失败 (2次用尽)", color="#E53E3E", fontcolor="#9B2C2C"];
+    
+    adopt_car_retry -> task_success;
+    
+    check_1000m -> adopt_cloud [label="是 (≤ 1000米)", color="#38A169", fontcolor="#276749", penwidth=1.5];
+    check_1000m -> task_fail_dist [label="否 (> 1000米)", color="#E53E3E", fontcolor="#9B2C2C", penwidth=1.5];
+    
+    adopt_cloud -> task_success;
+}

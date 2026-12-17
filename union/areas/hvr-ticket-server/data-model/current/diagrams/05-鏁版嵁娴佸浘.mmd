@@ -1,0 +1,16 @@
+%% 用途：展示人工与 Kafka 输入如何进入数据库、调度和 Socket.IO 输出。
+%% 证据范围：pkg/kafka/handler/ticket_event_handler.go:59-206；repo/ticket_manual_creation.go:129-175；tracker.go:125-308。
+%% commit：master / 8f52ea66
+flowchart LR
+    A[人工建单 API] --> C[Ticket Handler]
+    B[Kafka EventMessage] --> C
+    C --> D[(PostgreSQL)]
+    D --> E[Ticket Repository]
+    E --> F[Dispatcher]
+    F --> G[(Redis)]
+    D --> H[Snapshot Provider]
+    H --> I[TicketCard]
+    I --> J[Socket.IO Driver]
+    J --> K[司机客户端]
+    K --> L[keepalive / exception]
+    L --> J

@@ -1,0 +1,46 @@
+version: 1
+
+# 同步时先检查飞书已有目录；这里只记录默认位置和重点候选范围。
+default_parent:
+  id: my-knowledge-base
+  title: 我的知识库
+  url: "https://minieye.feishu.cn/wiki/EQw5wts5fiCgB9k3fwPcRSY4nHd"
+  node_token: EQw5wts5fiCgB9k3fwPcRSY4nHd
+  space_id: "7633258268827192516"
+  purpose: 未找到更合适飞书归属时的默认兜底位置
+
+candidate_parents:
+  - id: immediate-logistics
+    title: 即时物流
+    url: "https://minieye.feishu.cn/wiki/KgvBwWKFkiI8JGkIuE3c6zQjnab"
+    node_token: KgvBwWKFkiI8JGkIuE3c6zQjnab
+    space_id: "7633258268827192516"
+    purpose: 即时物流相关的系统方案、接口设计和问题分析
+  - id: architecture-design
+    title: 架构设计
+    url: "https://minieye.feishu.cn/wiki/QJPbwiZTei6iuwklOgnc03jdnBd"
+    node_token: QJPbwiZTei6iuwklOgnc03jdnBd
+    space_id: "7572796208214048771"
+    purpose: 架构方案、系统设计、数据模型和技术资料
+    note: 候选父目录不构成固定边界，写入前仍需优先检查飞书中是否存在更匹配的已有目录。
+
+documents:
+  - sync_id: xz-server-current-task-recovery-confirmation-design
+    source_path: design/proposals/2026-11-26-车端查询进行中任务与恢复确认时序方案.md
+    source_sha256: ab235f7ea9e0a0d6d32a6b9e63450b43d16c010700767407e8f8e77992d24cf4
+    source_revision: null
+    feishu:
+      title: xz-server 车端查询进行中任务与恢复确认接口方案
+      url: "https://minieye.feishu.cn/wiki/IHw7w6SxkisZcMkEdmmcpRbBnMg"
+      node_token: IHw7w6SxkisZcMkEdmmcpRbBnMg
+      obj_token: KAwwdyiMVoWPqOx0YwOcmxDvnAb
+      obj_type: docx
+      revision_id: 8
+      parent:
+        title: 即时物流
+        url: "https://minieye.feishu.cn/wiki/KgvBwWKFkiI8JGkIuE3c6zQjnab"
+        node_token: KgvBwWKFkiI8JGkIuE3c6zQjnab
+        space_id: "7633258268827192516"
+    synced_at: "2026-11-26T18:00:55+08:00"
+    status: synced
+    note: 以本地 Markdown 为事实源；创建后已回读验证目录、字段表和时序图，并修复 Markdown 导入时泛型类型文本的局部降级。

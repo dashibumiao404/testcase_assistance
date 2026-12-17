@@ -1,0 +1,14 @@
+%% 用途：表达新流程工单的已确认状态分流、执行和终态。
+%% 证据范围：db/schema.sql:261-265；repo/ticket_manual_creation.go:129-175；repo/ticket_execution.go:40-162。
+%% commit：master / 8f52ea66
+stateDiagram-v2
+    [*] --> PENDING_ASSIGN : ONE_TO_MANY 无司机
+    [*] --> QUEUING : ONE_TO_ONE 共享池
+    PENDING_ASSIGN --> QUEUING : 分配/入队
+    QUEUING --> EXECUTING : 司机执行事务
+    EXECUTING --> COMPLETED : 完成事务
+    PENDING_ASSIGN --> CANCELLED : 取消
+    QUEUING --> CANCELLED : 取消
+    EXECUTING --> CANCELLED : 取消/释放
+    COMPLETED --> [*]
+    CANCELLED --> [*]

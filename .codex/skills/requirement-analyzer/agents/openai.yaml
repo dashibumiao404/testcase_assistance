@@ -1,0 +1,4 @@
+interface:
+  display_name: "Requirement Analyzer"
+  short_description: "Analyze requirements after context retrieval."
+  default_prompt: "Analyze this requirement using retrieved project context and identify gaps."
